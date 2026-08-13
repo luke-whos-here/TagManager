@@ -159,27 +159,27 @@ under-represented. The list refreshes when you open a folder and each time you s
 
 ## Troubleshooting
 
-**"Could not find the 'dotnet' command."**
+### "Could not find the 'dotnet' command."
 The .NET SDK is not installed, or the installer did not finish. Install it from
 <https://dotnet.microsoft.com/download>, then restart your computer and try again.
 
-**The launcher window flashes and disappears.**
+### The launcher window flashes and disappears.
 Run the app from a terminal instead (`dotnet run`, as described above) so the error message stays on
 screen.
 
-**The first launch fails with download or network errors.**
+### The first launch fails with download or network errors.
 The initial build needs internet access. Check your connection. Check if a VPN, firewall, or proxy is
 blocking the connection.
 
-**The file list is empty after opening a folder.**
+### The file list is empty after opening a folder.
 The folder contains no `.png`, `.jpg`, `.jpeg`, or `.txt` files directly inside it. Check you have
 not selected a parent folder whose images are one level further down.
 
-**An image will not display.**
+### An image will not display.
 The file is damaged, or its contents do not match its extension (e.g., a `.png` that is really a `.webp`).
 Open it in an image viewer to confirm. Re-save it in a supported format if needed.
 
-**Some of my images are missing from the list.**
+### Some of my images are missing from the list.
 Check if the images are in an unsupported format. Convert them to PNG or JPEG.
 
 ## Uninstalling
@@ -193,6 +193,6 @@ Optionally, if you want to reclaim disk space and are not using .NET for anythin
 
 - Delete the downloaded component cache at `~/.nuget/packages` (macOS/Linux) or
   `%UserProfile%\.nuget\packages` (Windows). **This cache is shared by every .NET program on your
-  computer** — only delete it if you are removing .NET entirely.
+  computer**, so only delete it if you are removing .NET entirely.
 - Uninstall the .NET SDK: on Windows via **Settings → Apps → Installed apps**; on macOS by deleting
   `/usr/local/share/dotnet` and `~/.dotnet`.
