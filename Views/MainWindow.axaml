@@ -1,0 +1,120 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TagManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:TagManager.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="TagManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="{Binding WindowTitle}">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+        <Grid RowDefinitions="Auto,*" Margin="8">
+
+        <!-- Toolbar -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <Button Content="Open Folder…"
+                    Command="{Binding OpenFolderCommand}"
+                    DockPanel.Dock="Left" />
+            <TextBlock Text="{Binding CurrentDirectory}"
+                       DockPanel.Dock="Left"
+                       VerticalAlignment="Center"
+                       Margin="12,0,0,0"
+                       Foreground="Gray"
+                       TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+
+        <!-- Body: nav | image-over-editor | stats -->
+        <Grid Grid.Row="1" ColumnDefinitions="220,4,*,4,300">
+
+            <!-- Navigation -->
+            <ListBox Grid.Column="0"
+                     ItemsSource="{Binding Entries}"
+                     SelectedItem="{Binding SelectedEntry}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:DatasetEntry">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding BaseName}"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center" />
+                            <Border Grid.Column="1"
+                                    Background="#22808080"
+                                    CornerRadius="3"
+                                    Padding="4,1"
+                                    Margin="6,0,0,0">
+                                <TextBlock Text="{Binding StatusMarker}"
+                                           FontSize="10"
+                                           Foreground="Gray" />
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="Transparent" />
+
+            <!-- Center -->
+            <Grid Grid.Column="2" RowDefinitions="*,4,*">
+
+                <!-- Image viewer (view-only: no pointer handlers, inert by construction) -->
+                <Border Grid.Row="0" BorderBrush="#333" BorderThickness="1" Background="#111">
+                    <Panel>
+                        <Image Source="{Binding CurrentImage}" Stretch="Uniform" Margin="4" />
+                        <Border IsVisible="{Binding IsImageMissing}" Background="#88000000">
+                            <TextBlock Text="{Binding ImageMessage}"
+                                       Foreground="#FF6B6B"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Margin="24" />
+                        </Border>
+                    </Panel>
+                </Border>
+
+                <GridSplitter Grid.Row="1" ResizeDirection="Rows" Background="Transparent" />
+
+                <!-- Text editor -->
+                <Grid Grid.Row="2" RowDefinitions="*,Auto">
+                    <TextBox Grid.Row="0"
+                             Text="{Binding EditorText}"
+                             AcceptsReturn="True"
+                             AcceptsTab="False"
+                             TextWrapping="Wrap"
+                             VerticalContentAlignment="Top"
+                             Watermark="Comma-separated tags…"
+                             FontFamily="Cascadia Code, Consolas, monospace" />
+                    <Button Grid.Row="1"
+                            Content="Save"
+                            Command="{Binding SaveCommand}"
+                            HorizontalAlignment="Right"
+                            Margin="0,8,0,0" />
+                </Grid>
+            </Grid>
+
+            <GridSplitter Grid.Column="3" ResizeDirection="Columns" Background="Transparent" />
+
+            <!-- Stats -->
+            <Grid Grid.Column="4" RowDefinitions="Auto,*">
+                <TextBlock Grid.Row="0" Text="Tag statistics"
+                           FontWeight="SemiBold" Margin="0,0,0,4" />
+                <TableView Grid.Row="1"
+                          ItemsSource="{Binding TagStats}">
+                    <TableView.Columns>
+                        <TableViewColumn Header="Tag"   Binding="{Binding Tag}"   Width="*" />
+                        <TableViewColumn Header="Count" Binding="{Binding Count}" Width="Auto" />
+                    </TableView.Columns>
+                </TableView>
+            </Grid>
+        </Grid>
+    </Grid>
+
+</Window>
